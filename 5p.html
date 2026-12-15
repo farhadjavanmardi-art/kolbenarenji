@@ -688,12 +688,15 @@ const errText=e=>ERR[e&&e.code]||(t('خطا: ')+((e&&e.message)||e));
 function setProg(items){S.progress=items;const b=$('progBox');if(b)b.replaceChildren(progressList());else render()}
 function progressList(){return el('ul',{class:'prog'},(S.progress||[]).map(x=>el('li',null,el('strong',{text:x.label+': '}),x.st)))}
 
+// Claude sometimes drops the {"sections":[…]} wrapper and returns the list itself (or a list of wrappers).
+function answerSections(res){if(Array.isArray(res))return res.flatMap(x=>x&&Array.isArray(x.sections)?x.sections:[x]).filter(x=>x&&typeof x==='object');
+  return res&&Array.isArray(res.sections)?res.sections:[]}
 async function writeColumn(cid,prog){const col=COLS.find(c=>c.id===cid);const sample=await getSample();if(!sample)throw {message:t('Claude در این نما در دسترس نیست؛ صفحه را داخل Claude باز کنید.')};
   const ai=col.sections.filter(s=>s.k!=='engine');const chunks=[];for(let i=0;i<ai.length;i+=4)chunks.push(ai.slice(i,i+4));
   S.out[cid]={};delete S.reviews[cid];
   for(let i=0;i<chunks.length;i++){prog.st=t('نوشتن ({0} از {1})…',fa(i+1),fa(chunks.length+1));setProg(S.progress);
     const res=await sample.json(genPrompt(col,chunks[i]),{signal:CTL.signal,modelTier:'default'});
-    for(const s of (res&&res.sections)||[]){const no=n0(s.no);if(!chunks[i].some(c=>c.no===no))continue;const txt=blocksText(s.blocks);S.out[cid][no]={blocks:s.blocks||[],nums:numberFlags(txt)}}}
+    for(const s of answerSections(res)){const no=n0(s.no);if(!chunks[i].some(c=>c.no===no))continue;const txt=blocksText(s.blocks);S.out[cid][no]={blocks:s.blocks||[],nums:numberFlags(txt)}}}
   prog.st=t('بازبینی ({0} از {1})…',fa(chunks.length+1),fa(chunks.length+1));setProg(S.progress);
   const r=await sample.json(reviewPrompt(cid),{signal:CTL.signal,modelTier:'default'});
   S.reviews[cid]={score:Math.max(0,Math.min(100,n0(r.score))),issues:Array.isArray(r.issues)?r.issues:[],strengths:Array.isArray(r.strengths)?r.strengths:[],summary:String(r.summary||'')};
