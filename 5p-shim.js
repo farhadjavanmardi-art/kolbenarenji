@@ -7,6 +7,8 @@
 //   downloads -> a normal file download
 // The key is entered by the visitor, kept only in their browser, and sent only to api.anthropic.com.
 (() => {
+  // Texts go through the page's translator t() (5p.html); without it they stay Persian.
+  const T = (s, ...a) => (typeof window.t === "function" ? window.t(s, ...a) : s);
   const PREFIX = "5p:";
   const KEY_SLOT = "5p-api-key";
   const MODEL = "claude-opus-5-5";
@@ -85,14 +87,14 @@
   function extractJson(text) {
     const t = text.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
     const a = t.indexOf("{"), b = t.lastIndexOf("}");
-    if (a < 0 || b <= a) throw { code: "invalid_json", message: "پاسخ Claude قابل خواندن نبود." };
-    try { return JSON.parse(t.slice(a, b + 1)); } catch { throw { code: "invalid_json", message: "پاسخ Claude قابل خواندن نبود." }; }
+    if (a < 0 || b <= a) throw { code: "invalid_json", message: T('پاسخ Claude قابل خواندن نبود.') };
+    try { return JSON.parse(t.slice(a, b + 1)); } catch { throw { code: "invalid_json", message: T('پاسخ Claude قابل خواندن نبود.') }; }
   }
 
   async function askServer(prompt, opts) {
     const { data } = await sb.auth.getSession();
     const token = data && data.session && data.session.access_token;
-    if (!token) { admin = null; markButton(); throw { code: "auth", message: "ورود مدیر منقضی شده؛ دوباره وارد شوید." }; }
+    if (!token) { admin = null; markButton(); throw { code: "auth", message: T('ورود مدیر منقضی شده؛ دوباره وارد شوید.') }; }
     let res;
     try {
       res = await fetch(`${SB_URL}/functions/v1/fivep-generate`, {
@@ -102,18 +104,18 @@
         signal: opts.signal,
       });
     } catch (e) {
-      if (opts.signal && opts.signal.aborted) throw { code: "cancelled", message: "متوقف شد." };
-      throw { code: "network", message: "اتصال به سرور برقرار نشد." };
+      if (opts.signal && opts.signal.aborted) throw { code: "cancelled", message: T('متوقف شد.') };
+      throw { code: "network", message: T('اتصال به سرور برقرار نشد.') };
     }
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw { code: body.code || "server_error", message: body.message || "خطای سرور" };
+    if (!res.ok) throw { code: body.code || "server_error", message: body.code === "api_error" ? T("خطای Claude API") : T(body.message || T('خطای سرور')) };
     return body.data;
   }
 
   async function ask(prompt, opts = {}) {
     if (admin && sb) return askServer(prompt, opts);
     const apiKey = ls.get(KEY_SLOT);
-    if (!apiKey) { openKeyPanel(); throw { code: "no_key", message: "برای نوشتن متن، اول کلید API خود را از دکمه‌ی «کلید API» بالای صفحه وارد کنید." }; }
+    if (!apiKey) { openKeyPanel(); throw { code: "no_key", message: T('برای نوشتن متن، اول کلید API خود را از دکمه‌ی «کلید API» بالای صفحه وارد کنید.') }; }
     const Anthropic = window.Anthropic;
     const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true, ...(window.FIVEP_BASE_URL ? { baseURL: window.FIVEP_BASE_URL } : {}) });
     let msg;
@@ -132,14 +134,14 @@
       );
       msg = await stream.finalMessage();
     } catch (e) {
-      if (opts.signal && opts.signal.aborted) throw { code: "cancelled", message: "متوقف شد." };
-      if (e instanceof Anthropic.AuthenticationError) { openKeyPanel(); throw { code: "auth", message: "کلید API معتبر نیست. آن را دوباره وارد کنید." }; }
-      if (e instanceof Anthropic.RateLimitError) throw { code: "rate_limited", message: "درخواست‌ها زیاد شد." };
-      if (e instanceof Anthropic.APIError) throw { code: "api_error", message: `خطای Claude API (${e.status ?? "شبکه"})` };
-      throw { code: "network", message: "اتصال به Claude برقرار نشد." };
+      if (opts.signal && opts.signal.aborted) throw { code: "cancelled", message: T('متوقف شد.') };
+      if (e instanceof Anthropic.AuthenticationError) { openKeyPanel(); throw { code: "auth", message: T('کلید API معتبر نیست. آن را دوباره وارد کنید.') }; }
+      if (e instanceof Anthropic.RateLimitError) throw { code: "rate_limited", message: T('درخواست‌ها زیاد شد.') };
+      if (e instanceof Anthropic.APIError) throw { code: "api_error", message: T("خطای Claude API ({0})", e.status ?? T("شبکه")) };
+      throw { code: "network", message: T('اتصال به Claude برقرار نشد.') };
     }
-    if (msg.stop_reason === "refusal") throw { code: "refused", message: "Claude به این درخواست پاسخ نداد." };
-    if (msg.stop_reason === "max_tokens") throw { code: "invalid_json", message: "پاسخ ناقص ماند. دوباره امتحان کنید." };
+    if (msg.stop_reason === "refusal") throw { code: "refused", message: T('Claude به این درخواست پاسخ نداد.') };
+    if (msg.stop_reason === "max_tokens") throw { code: "invalid_json", message: T('پاسخ ناقص ماند. دوباره امتحان کنید.') };
     return extractJson(msg.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
   }
   const sample = Object.assign((input, opts) => ask(input, opts).then((d) => ({ text: JSON.stringify(d), truncated: false })), { json: ask });
@@ -153,20 +155,20 @@
     panel.id = "keyPanel";
     panel.style.cssText = "position:fixed;z-index:30;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top,0px));max-width:520px;margin:0 auto;box-shadow:0 8px 30px rgba(0,0,0,.25)";
     panel.innerHTML = `
-      <h3 style="margin-top:0">کلید Claude API</h3>
+      <h3 style="margin-top:0">${T("کلید Claude API")}</h3>
       <div id="adminBox" class="note info"></div>
-      <p class="small muted">برای نوشتن متن ستون‌ها، کلید API خودتان را از platform.claude.com وارد کنید. کلید فقط در همین مرورگر می‌ماند و مستقیم به Anthropic فرستاده می‌شود؛ به هیچ سرور دیگری نمی‌رود. هزینه‌ی هر تحلیل کامل (حدود ۱۵ درخواست) به حساب API شما نوشته می‌شود.</p>
-      <div class="field"><label for="apiKeyInput">کلید API</label><input id="apiKeyInput" type="password" dir="ltr" autocomplete="off" placeholder="sk-ant-..."></div>
+      <p class="small muted">${T("برای نوشتن متن ستون‌ها، کلید API خودتان را از platform.claude.com وارد کنید. کلید فقط در همین مرورگر می‌ماند و مستقیم به Anthropic فرستاده می‌شود؛ به هیچ سرور دیگری نمی‌رود. هزینه‌ی هر تحلیل کامل (حدود ۱۵ درخواست) به حساب API شما نوشته می‌شود.")}</p>
+      <div class="field"><label for="apiKeyInput">${T("کلید API")}</label><input id="apiKeyInput" type="password" dir="ltr" autocomplete="off" placeholder="sk-ant-..."></div>
       <div class="row" style="margin-top:12px">
-        <button class="btn pri" id="keySave">ذخیره</button>
-        <button class="btn" id="keyClear">پاک کردن کلید</button>
-        <button class="btn" id="keyClose">بستن</button>
+        <button class="btn pri" id="keySave">${T("ذخیره")}</button>
+        <button class="btn" id="keyClear">${T("پاک کردن کلید")}</button>
+        <button class="btn" id="keyClose">${T("بستن")}</button>
         <span class="small muted" id="keyState"></span>
       </div>`;
     document.body.append(panel);
     const input = panel.querySelector("#apiKeyInput");
     const state = panel.querySelector("#keyState");
-    const refresh = () => { state.textContent = ls.get(KEY_SLOT) ? "کلید ذخیره شده است." : "کلیدی ذخیره نشده."; };
+    const refresh = () => { state.textContent = ls.get(KEY_SLOT) ? T('کلید ذخیره شده است.') : T('کلیدی ذخیره نشده.'); };
     input.value = ls.get(KEY_SLOT) || "";
     refresh();
     panel.querySelector("#keySave").onclick = () => { ls.set(KEY_SLOT, input.value.trim()); refresh(); if (ls.get(KEY_SLOT)) panel.hidden = true; markButton(); };
@@ -179,31 +181,31 @@
     const box = panel && panel.querySelector("#adminBox");
     if (!box) return;
     box.replaceChildren();
-    if (!sb) { box.textContent = "ورود مدیر در این صفحه در دسترس نیست."; return; }
+    if (!sb) { box.textContent = T('ورود مدیر در این صفحه در دسترس نیست.'); return; }
     if (admin) {
-      box.append(`وارد شده‌اید (${admin.email}). متن‌ها با کلید سایت نوشته می‌شوند و کلید شخصی لازم نیست. `);
-      const out = Object.assign(document.createElement("button"), { className: "btn small", type: "button", textContent: "خروج" });
+      box.append(T('وارد شده‌اید ({0}). متن‌ها با کلید سایت نوشته می‌شوند و کلید شخصی لازم نیست. ',admin.email));
+      const out = Object.assign(document.createElement("button"), { className: "btn small", type: "button", textContent: T('خروج') });
       out.onclick = async () => { await sb.auth.signOut().catch(() => {}); admin = null; renderAdmin(); markButton(); };
       box.append(out);
       return;
     }
-    box.innerHTML = `<strong>مدیر سایت هستید؟</strong> با حساب مدیر وارد شوید تا از کلید سایت استفاده شود.
-      <div class="fgrid" style="margin-top:8px"><div class="field"><label for="admEmail">ایمیل</label><input id="admEmail" type="email" dir="ltr" autocomplete="username"></div>
-      <div class="field"><label for="admPass">رمز</label><input id="admPass" type="password" dir="ltr" autocomplete="current-password"></div></div>
-      <div class="row" style="margin-top:8px"><button class="btn" id="admLogin" type="button">ورود مدیر</button><span class="small" id="admMsg"></span></div>`;
+    box.innerHTML = `<strong>${T("مدیر سایت هستید؟")}</strong> ${T("با حساب مدیر وارد شوید تا از کلید سایت استفاده شود.")}
+      <div class="fgrid" style="margin-top:8px"><div class="field"><label for="admEmail">${T("ایمیل")}</label><input id="admEmail" type="email" dir="ltr" autocomplete="username"></div>
+      <div class="field"><label for="admPass">${T("رمز")}</label><input id="admPass" type="password" dir="ltr" autocomplete="current-password"></div></div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="admLogin" type="button">${T("ورود مدیر")}</button><span class="small" id="admMsg"></span></div>`;
     box.querySelector("#admLogin").onclick = async () => {
       const msg = box.querySelector("#admMsg");
-      msg.textContent = "در حال ورود…";
+      msg.textContent = T('در حال ورود…');
       const { error } = await sb.auth.signInWithPassword({ email: box.querySelector("#admEmail").value.trim(), password: box.querySelector("#admPass").value });
-      if (error) { msg.textContent = "ورود ناموفق: ایمیل یا رمز اشتباه است."; return; }
+      if (error) { msg.textContent = T('ورود ناموفق: ایمیل یا رمز اشتباه است.'); return; }
       await refreshAdmin();
-      if (!admin) { await sb.auth.signOut().catch(() => {}); msg.textContent = "این حساب مدیر سایت نیست."; return; }
+      if (!admin) { await sb.auth.signOut().catch(() => {}); msg.textContent = T('این حساب مدیر سایت نیست.'); return; }
       renderAdmin(); markButton();
     };
   }
   function markButton() {
     const b = document.getElementById("apiKeyBtn");
-    if (b) b.textContent = admin ? "کلید سایت ✓" : ls.get(KEY_SLOT) ? "کلید API ✓" : "کلید API";
+    if (b) b.textContent = admin ? T('کلید سایت ✓') : ls.get(KEY_SLOT) ? T('کلید API ✓') : T('کلید API');
   }
   document.addEventListener("DOMContentLoaded", () => {
     const box = document.querySelector(".projbox");
