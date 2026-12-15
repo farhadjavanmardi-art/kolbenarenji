@@ -31,11 +31,13 @@ Im realen Einsatz: Gäste buchen darüber, die Vermietung wird darüber abgewick
 - **5 Pollar** unter [kolbenarenji.com/5p](https://kolbenarenji.com/5p):
   Unternehmensanalyse in fünf Säulen (Machbarkeit, Businessplan, Marketing,
   Betriebshandbuch, Finanzplan) mit Fortschrittsplan. Die Zahlen rechnet die
-  Seite selbst; die Texte schreibt Claude. Angemeldete Verwaltungskonten nutzen
-  den Schlüssel der Website über die Funktion `fivep-generate` (der Schlüssel
-  bleibt auf dem Server, jeder Aufruf steht in `ai_usage_log`); alle anderen
-  Besucher tragen ihren eigenen Schlüssel ein, der nur in ihrem Browser bleibt.
-  Regeln, Prompts und Profi-Beispiele je Abschnitt liegen in Supabase
+  Seite selbst; die Texte schreibt Claude. Niemand muss einen Schlüssel
+  eintragen: Alle Anfragen laufen über die Funktion `fivep-generate` mit dem
+  Schlüssel der Website, der auf dem Server bleibt (`app_config`). Schutz vor
+  Missbrauch: nur Aufrufe von der eigenen Seite, ein Stundenlimit je Besucher und
+  ein Tagesbudget für alle zusammen (`fivep_daily_budget_usd`, Standard 10 USD);
+  jeder Aufruf steht in `ai_usage_log`.
+  Regeln, Diagnose-Anweisung, Fachmethodik je Säule und Abschnittsvorgaben liegen in Supabase (genutzt ab `prompt_version` 2; Seed: `supabase/migrations/20261215000000_fivep_prompts_v2.sql`)
   (`fivep_settings`, `fivep_pillars`, `fivep_sections`) und lassen sich dort
   ändern; schreiben darf nur die Verwaltung. Die Seite läuft auf Persisch, Deutsch und Englisch
   (Sprachwahl oben; die KI schreibt in der gewählten Sprache). Quellcode: [5p](https://github.com/farhadjavanmardi-art/5p).
