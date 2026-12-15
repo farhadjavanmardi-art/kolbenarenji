@@ -96,7 +96,17 @@
     if (!res.ok) throw { code: body.code || "server_error", message: body.code === "api_error" ? T("خطای Claude API") : T(body.message || T('خطای سرور')) };
     return body.data;
   }
-  const sample = Object.assign((input, opts) => ask(input, opts).then((d) => ({ text: JSON.stringify(d), truncated: false })), { json: ask });
+  // One automatic retry when an answer could not be read or the server failed; never for budget, rate or cancel.
+  const RETRY = new Set(["invalid_json", "server_error", "network", "api_error"]);
+  async function askRetry(prompt, opts = {}) {
+    try { return await ask(prompt, opts); }
+    catch (e) {
+      if (!RETRY.has(e && e.code) || (opts.signal && opts.signal.aborted)) throw e;
+      await new Promise((r) => setTimeout(r, 2000));
+      return ask(prompt, opts);
+    }
+  }
+  const sample = Object.assign((input, opts) => askRetry(input, opts).then((d) => ({ text: JSON.stringify(d), truncated: false })), { json: askRetry });
 
   document.addEventListener("DOMContentLoaded", loadConfig);
 
