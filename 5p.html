@@ -213,7 +213,9 @@ const NUM_SUFFIX={fa:[' میلیارد',' میلیون','٪'],de:[' Mrd.',' Mio.
 /* ================= engine (pure, generic for any business) ================= */
 const MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 const PEAKS={spring:1,summer:4,autumn:7,winter:10};
-const n0=v=>{const x=Number(v);return Number.isFinite(x)?x:0};
+// Numbers may arrive as Persian or Arabic digits (e.g. "۱۲٫۵" from Claude's JSON); read them like Latin digits.
+const latinDigits=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,'');
+const n0=v=>{const x=Number(typeof v==='string'?latinDigits(v.trim()):v);return Number.isFinite(x)?x:0};
 function annuity(P,rA,n){if(!(P>0)||!(n>0))return 0;const r=rA/12;if(!r)return P/n;return P*r/(1-Math.pow(1+r,-n))}
 function seasonFactors(p){const amp={none:0,low:.12,high:.3}[p.season]||0;const pk=PEAKS[p.peak]??4;return MONTHS.map((_,i)=>1+amp*Math.cos(2*Math.PI*(i-pk)/12))}
 // Other revenue streams, each counted per main unit (ratio), e.g. 0.6 add-on sales per unit sold.

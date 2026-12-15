@@ -143,7 +143,7 @@ Deno.serve(async (req: Request) => {
     const text = msg.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("");
     const data = extractJson(text);
     if (data === null) console.error("fivep-generate: unreadable answer", msg.stop_reason, text.length, text.slice(0, 200));
-    if (data === null) return json(502, { code: "invalid_json", message: "پاسخ Claude قابل خواندن نبود." });
+    if (data === null) return json(502, { code: "invalid_json", message: "پاسخ Claude قابل خواندن نبود.", detail: { stop: msg.stop_reason, length: text.length, head: text.slice(0, 300), tail: text.slice(-300) } });
     return json(200, { data });
   } catch (e) {
     if (e instanceof Anthropic.AuthenticationError) return json(502, { code: "auth", message: "کلید API سایت معتبر نیست." });
