@@ -29,17 +29,21 @@
     } catch {}
   }
 
-  // Prompts, rules and professional examples from Supabase; the built-in ones stay if this fails.
+  // Prompts, rules and pillar methods from Supabase; the built-in ones stay if this fails.
+  // Only a database seeded for the current prompt design (prompt_version >= 2: diagnosis + pillar methods,
+  // no example business) may override the built-in prompts; an older seed would bring back outdated rules.
+  const PROMPT_VERSION = 2;
   async function loadConfig() {
     const get = (path) => fetch(`${SB_URL}/rest/v1/${path}`, { headers: { apikey: SB_KEY } }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
     try {
-      const [settings, pillars, sections] = await Promise.all([
-        get("fivep_settings?select=key,value"),
-        get("fivep_pillars?select=id,purpose,boundary"),
-        get("fivep_sections?select=pillar,no,purpose,must,example&kind=neq.engine"),
-      ]);
+      const settings = await get("fivep_settings?select=key,value");
       const val = (k) => (settings.find((x) => x.key === k) || {}).value;
-      window.applyConfig && window.applyConfig({ rules: val("rules"), format: val("format"), pillars, sections });
+      if (Number(val("prompt_version")) < PROMPT_VERSION || !val("prompt_version")) { window.FIVEP_CONFIG_SOURCE = "built-in"; return; }
+      const [pillars, sections] = await Promise.all([
+        get("fivep_pillars?select=id,purpose,boundary,method"),
+        get("fivep_sections?select=pillar,no,purpose,must&kind=neq.engine"),
+      ]);
+      window.applyConfig && window.applyConfig({ rules: val("rules"), format: val("format"), diag: val("diag"), pillars, sections });
       window.FIVEP_CONFIG_SOURCE = "supabase";
     } catch { window.FIVEP_CONFIG_SOURCE = "built-in"; }
   }
