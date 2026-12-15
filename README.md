@@ -37,7 +37,8 @@ Im realen Einsatz: Gäste buchen darüber, die Vermietung wird darüber abgewick
   Besucher tragen ihren eigenen Schlüssel ein, der nur in ihrem Browser bleibt.
   Regeln, Prompts und Profi-Beispiele je Abschnitt liegen in Supabase
   (`fivep_settings`, `fivep_pillars`, `fivep_sections`) und lassen sich dort
-  ändern; schreiben darf nur die Verwaltung. Quellcode: [5p](https://github.com/farhadjavanmardi-art/5p).
+  ändern; schreiben darf nur die Verwaltung. Die Seite läuft auf Persisch, Deutsch und Englisch
+  (Sprachwahl oben; die KI schreibt in der gewählten Sprache). Quellcode: [5p](https://github.com/farhadjavanmardi-art/5p).
 - **Persisch und Englisch**, rechts nach links, ohne Nachladen der Seite.
 
 ## Technik
