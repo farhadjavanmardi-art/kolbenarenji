@@ -6,6 +6,7 @@
 <meta name="description" content="5 Pollar: تحلیل هر کسب‌وکار در پنج ستون با هوش مصنوعی">
 <title>پنج ستون (5P)</title>
 <!-- Generated from https://github.com/farhadjavanmardi-art/5p (app.html). Edit there, then copy. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231F3A5F%27/%3E%3Ctext x=%2716%27 y=%2721%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2713%27 fill=%27white%27%3E5P%3C/text%3E%3C/svg%3E">
 <script src="5p-shim.js"></script>
 </head>
 <body>
@@ -15,52 +16,55 @@
 <style>
 /* Layout: sticky header with five pillar bars that fill as work is done; side nav + main column; stacks on phones */
 :root{
-  --bg:#F2F4EF;--surface:#FFFFFF;--sunk:#E9ECE5;--ink:#1C2A33;--muted:#5B6970;--line:#D5DBD3;
-  --pillar:#1F6F78;--pillar-soft:#D4E7E5;--saffron:#C98A12;--saffron-soft:#F6E7C6;
-  --danger:#B3413A;--danger-soft:#F5DCD9;--ok:#357548;--ok-soft:#D9EDDF;--warn:#A86F12;--warn-soft:#F7E9CF;
+  --bg:#F5F6F8;--surface:#FFFFFF;--sunk:#EEF0F3;--ink:#16202A;--muted:#5F6B76;--line:#E1E5EA;
+  --pillar:#1F3A5F;--pillar-soft:#E7EDF5;--on-pillar:#FFFFFF;--saffron:#D9731F;--saffron-soft:#FBEBDD;
+  --danger:#B42318;--danger-soft:#FDECEA;--ok:#1E7A4C;--ok-soft:#E5F4EC;--warn:#A15C07;--warn-soft:#FDF1DF;
   --display:Vazirmatn,Tahoma,"Segoe UI",sans-serif;--body:Vazirmatn,Tahoma,"Segoe UI",sans-serif;
-  --radius:10px;
+  --radius:8px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F171C;--surface:#162128;--sunk:#1B2830;--ink:#E4EBE7;--muted:#98A6AC;--line:#2A3942;
-  --pillar:#4FB0B6;--pillar-soft:#183739;--saffron:#E3AE4A;--saffron-soft:#3A2E17;
-  --danger:#E27A70;--danger-soft:#3D2220;--ok:#6CBF88;--ok-soft:#1C3325;--warn:#E3A548;--warn-soft:#3A2D16;color-scheme:dark}}
+  --bg:#0E1318;--surface:#151C23;--sunk:#1B232C;--ink:#E6EAEE;--muted:#93A0AC;--line:#26303A;
+  --pillar:#8FB3E0;--pillar-soft:#1C2A3B;--on-pillar:#0E1318;--saffron:#F0954A;--saffron-soft:#3A2617;
+  --danger:#F0857A;--danger-soft:#3B1E1B;--ok:#6CC395;--ok-soft:#173023;--warn:#E8AE5C;--warn-soft:#352715;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0F171C;--surface:#162128;--sunk:#1B2830;--ink:#E4EBE7;--muted:#98A6AC;--line:#2A3942;
-  --pillar:#4FB0B6;--pillar-soft:#183739;--saffron:#E3AE4A;--saffron-soft:#3A2E17;
-  --danger:#E27A70;--danger-soft:#3D2220;--ok:#6CBF88;--ok-soft:#1C3325;--warn:#E3A548;--warn-soft:#3A2D16;color-scheme:dark}
+  --bg:#0E1318;--surface:#151C23;--sunk:#1B232C;--ink:#E6EAEE;--muted:#93A0AC;--line:#26303A;
+  --pillar:#8FB3E0;--pillar-soft:#1C2A3B;--on-pillar:#0E1318;--saffron:#F0954A;--saffron-soft:#3A2617;
+  --danger:#F0857A;--danger-soft:#3B1E1B;--ok:#6CC395;--ok-soft:#173023;--warn:#E8AE5C;--warn-soft:#352715;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.85}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
 a{color:var(--pillar)}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
 
 header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-.brandrow{display:flex;align-items:center;gap:14px;padding-block:10px 4px;flex-wrap:wrap}
-.logo{font-family:var(--display);font-weight:800;font-size:24px;line-height:1;color:var(--pillar)}
-.logo small{font-family:var(--body);font-size:13px;color:var(--muted);margin-inline-start:8px}
+.brandrow{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:19px;line-height:1;color:var(--ink)}
+.logo .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:var(--pillar);color:var(--on-pillar);font-size:13px;letter-spacing:.02em;direction:ltr}
 .projbox{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .projbox select{max-width:220px}
 .savestate{font-size:12px;color:var(--muted)}
-.pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding-block:6px 10px}
-.pl{border:0;background:var(--sunk);border-radius:6px 6px 2px 2px;height:46px;position:relative;cursor:pointer;padding:0;overflow:hidden;text-align:center}
-.pl .fill{position:absolute;inset:auto 0 0 0;background:var(--pillar-soft);transition:height .5s ease}
-.pl .lbl{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;height:100%;font-size:12.5px;line-height:1.35}
-.pl .lbl b{font-family:var(--display);font-weight:700;font-size:15px;color:var(--pillar)}
-.pl.cur{box-shadow:0 0 0 2px var(--saffron) inset}
-.pl.done .fill{background:var(--pillar)} .pl.off{opacity:.45}
 .opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 8px} .opt{display:flex;gap:6px;align-items:center;cursor:pointer}
-.card select,.card input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 9px} .pl.done .lbl, .pl.done .lbl b{color:#fff}
+.card select,.card input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 9px}
 
 .shell{display:grid;grid-template-columns:220px 1fr;gap:28px;padding-block:24px 60px}
-nav.side{position:sticky;top:140px;align-self:start;display:flex;flex-direction:column;gap:2px}
-nav.side button{all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;display:flex;justify-content:space-between;gap:8px;color:var(--ink)}
+nav.side{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav.side button{all:unset;cursor:pointer;padding:7px 10px;border-radius:6px;display:flex;align-items:center;gap:10px;color:var(--ink);line-height:1.4}
+nav.side .lab{flex:1}
+nav.side .ic,nav.side .num{flex:none;color:var(--muted)}
+nav.side .ic svg{display:block}
+nav.side .num{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);font-size:11.5px;font-weight:700;line-height:1}
+nav.side .num.part{border-color:var(--pillar);color:var(--pillar)}
+nav.side .num.done{background:var(--pillar);border-color:var(--pillar);color:var(--on-pillar)}
+nav.side button.on .ic{color:var(--pillar)}
+nav.side button.off{opacity:.5}
+nav.side .ic.ok{color:var(--ok)}
 nav.side button:hover{background:var(--sunk)}
 nav.side button:focus-visible{outline:2px solid var(--saffron)}
 nav.side button.on{background:var(--pillar-soft);color:var(--pillar);font-weight:700}
 nav.side .grp{font-size:12px;color:var(--muted);margin:14px 12px 4px;letter-spacing:.02em}
-nav.side .badge{font-size:11px;color:var(--muted)}
+nav.side .badge{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.side .badge.alert{min-width:18px;padding:0 5px;border-radius:9px;background:var(--danger-soft);color:var(--danger);text-align:center;font-weight:700}
 main{min-width:0}
 h1{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.3;margin:0 0 6px;text-wrap:balance}
 h2{font-size:19px;margin:30px 0 10px;line-height:1.5}
@@ -68,9 +72,10 @@ h3{font-size:16px;margin:18px 0 6px}
 .lead{color:var(--muted);max-width:70ch;margin:0 0 18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn svg{display:block}
 .btn:hover{background:var(--sunk)}
-.btn.pri{background:var(--pillar);border-color:var(--pillar);color:#fff}
+.btn.pri{background:var(--pillar);border-color:var(--pillar);color:var(--on-pillar)}
 .btn.pri:hover{filter:brightness(1.08)}
 .btn.warn{border-color:var(--danger);color:var(--danger)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -108,7 +113,7 @@ table.edit input,table.edit select{width:100%;min-width:80px;background:var(--bg
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
 .kpi .l{font-size:12.5px;color:var(--muted)}
-.kpi .v{font-size:21px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+.kpi .v{font-size:20px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
 .kpi .s{font-size:12px;color:var(--muted)}
 .kpi.bad .v{color:var(--danger)} .kpi.good .v{color:var(--ok)}
 .triad{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;margin-bottom:12px}
@@ -119,7 +124,7 @@ table.edit input,table.edit select{width:100%;min-width:80px;background:var(--bg
 .chart svg{width:100%;height:auto;display:block}
 
 .sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 14px;overflow:hidden}
-.sec>header{display:flex;gap:12px;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.sec>header{display:flex;gap:12px;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--line)}
 .sec>header .no{font-family:var(--display);font-weight:700;font-size:18px;color:var(--pillar);min-width:24px}
 .sec>header .ttl{font-weight:700}
 .sec>header .kind{margin-inline-start:auto;font-size:12px;color:var(--muted);white-space:nowrap}
@@ -158,10 +163,11 @@ table.edit input,table.edit select{width:100%;min-width:80px;background:var(--bg
   .triad{grid-template-columns:1fr}
   .triad>div{border-inline-start:0;border-top:1px solid var(--line)}
   .triad>div:first-child{border-top:0}
-  .pl .lbl span{display:none}
   header.top{position:static}
-  .logo small{display:none}
   .brandrow{gap:8px}
+  .projbox{margin-inline-start:0;width:100%;flex-wrap:nowrap}
+  .projbox select{flex:1;min-width:0;max-width:none}
+  #exportBtn span:not(.ic){display:none}
   .examples{grid-template-columns:repeat(2,minmax(0,1fr))}
   h1{font-size:28px}
 }
@@ -171,16 +177,14 @@ table.edit input,table.edit select{width:100%;min-width:80px;background:var(--bg
 <header class="top">
   <div class="wrap">
     <div class="brandrow">
-      <div class="logo"><span id="logoTitle">پنج ستون</span><small id="logoSub">5P · تحلیل هر کسب‌وکار در پنج ستون</small></div>
+      <div class="logo"><span class="mark" aria-hidden="true">5P</span><span id="logoTitle">پنج ستون</span></div>
       <div class="projbox">
         <select id="langSel" aria-label="Language" class="btn"></select>
         <select id="projSel" aria-label="پروژه‌ها" class="btn"></select>
-        <button class="btn" id="newProj">پروژه‌ی جدید</button>
         <button class="btn" id="exportBtn">دانلود گزارش</button>
         <span class="savestate" id="saveState"></span>
       </div>
     </div>
-    <div class="pillars" id="pillars" aria-label="پنج ستون"></div>
   </div>
 </header>
 <div class="wrap">
@@ -716,14 +720,23 @@ function startProject(o){if(S.busy)return;S.pid=newId();const p=makeProfile();p.
 /* ================= header / nav ================= */
 function colStatus(cid){const col=COLS.find(c=>c.id===cid);const ai=col.sections.filter(s=>s.k!=='engine').length;const done=Object.keys(S.out[cid]||{}).length;const rev=!!S.reviews[cid];
   return {frac:rev?1:ai?0.15+0.6*done/ai:1,done,ai,rev}}
-function renderPillars(){const box=$('pillars');box.replaceChildren();COLS.forEach(c=>{const st=colStatus(c.id);
-  box.append(el('button',{class:'pl'+(st.rev?' done':'')+(S.view==='col-'+c.id?' cur':'')+((S.profile.pillars||PILLAR_IDS).includes(c.id)?'':' off'),'aria-label':t('ستون {0}: {1}',c.id,t(c.title)),onclick:()=>go('col-'+c.id)},
-    el('span',{class:'fill',style:`height:${Math.round(st.frac*100)}%`}),el('span',{class:'lbl'},el('b',{text:fa(c.id)}),el('span',{text:t(c.title)}))))})}
-function renderNav(){const nav=$('nav');nav.replaceChildren();const item=(v,label,badge)=>el('button',{class:S.view===v?'on':null,onclick:()=>go(v)},el('span',{text:label}),badge?el('span',{class:'badge',text:badge}):null);
+// One small line-icon set for the whole page.
+const ICONS={start:'<path d="M12 5v14M5 12h14"/>',profile:'<path d="M9 3h6v3H9z"/><path d="M15 4.5h3V21H6V4.5h3M9 11h6M9 15h6"/>',
+  diag:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',numbers:'<path d="M4 20h16M7 16v-4M12 16V7M17 16v-6"/>',
+  result:'<path d="M6 21V4h11l-2 4 2 4H6"/>',download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',check:'<path d="m5 12.5 4.5 4.5L19 7"/>'};
+function ic(n,cls){const s=el('span',{class:'ic'+(cls?' '+cls:''),'aria-hidden':'true'});
+  s.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;return s}
+// The side nav is the only navigation; each pillar's circle shows its progress (empty, started, reviewed).
+function renderNav(){const nav=$('nav');nav.replaceChildren();const sel=S.profile.pillars||PILLAR_IDS;
+  const item=(v,lead,label,badge,off)=>el('button',{class:((S.view===v?'on':'')+(off?' off':'')).trim()||null,onclick:()=>go(v)},lead,el('span',{class:'lab',text:label}),badge||null);
   const hi=S.W.filter(w=>w.sev==='critical'||w.sev==='high').length;
-  nav.append(el('div',{class:'grp',text:t('داده')}),item('start',t('پروژه‌ی جدید')),item('profile',t('فرم پذیرش')),item('diag',t('تشخیص Claude'),S.diag?(diagStale()?t('قدیمی'):'✓'):''),item('numbers',t('اعداد و هشدارها'),hi?fa(hi)+t(' هشدار'):''),
-    el('div',{class:'grp',text:t('پنج ستون')}),...COLS.map(c=>{const st=colStatus(c.id);return item('col-'+c.id,`${fa(c.id)}. ${t(c.title)}`,st.rev?fa(S.reviews[c.id].score):st.done?t('نیمه‌کاره'):'')}),
-    el('div',{class:'grp',text:t('نتیجه')}),item('result',t('حکم و برنامه پیشرفت')))}
+  nav.append(el('div',{class:'grp',text:t('داده')}),item('start',ic('start'),t('پروژه‌ی جدید')),item('profile',ic('profile'),t('فرم پذیرش')),
+    item('diag',ic('diag'),t('تشخیص Claude'),S.diag?(diagStale()?el('span',{class:'badge',text:t('قدیمی')}):ic('check','ok')):null),
+    item('numbers',ic('numbers'),t('اعداد و هشدارها'),hi?el('span',{class:'badge alert',title:fa(hi)+t(' هشدار'),text:fa(hi)}):null),
+    el('div',{class:'grp',text:t('پنج ستون')}),...COLS.map(c=>{const st=colStatus(c.id);
+      return item('col-'+c.id,el('span',{class:'num'+(st.rev?' done':st.done?' part':''),'aria-hidden':'true',text:fa(c.id)}),t(c.title),
+        st.rev?el('span',{class:'badge',text:fa(S.reviews[c.id].score)}):st.done?el('span',{class:'badge',text:t('نیمه‌کاره')}):null,!sel.includes(c.id))}),
+    el('div',{class:'grp',text:t('نتیجه')}),item('result',ic('result'),t('حکم و برنامه پیشرفت')))}
 function go(v){S.view=v;render();window.scrollTo({top:0})}
 
 /* ================= profile ================= */
@@ -745,7 +758,7 @@ function editTable(key,cols,blank){const p=S.profile;p[key]=p[key]||[];const wra
     el('button',{class:'btn small',style:'margin-top:8px',onclick:()=>{p[key].push(clone(blank));changed();draw()}},t('افزودن ردیف')))};
   draw();return wrap}
 function grp(title,sub,open,...kids){return el('details',{class:'grp',open:open?true:null},el('summary',null,el('span',{text:title}),el('span',{class:'muted',text:sub||''})),el('div',{class:'inner'},kids))}
-function changed(){recompute();scheduleSave();renderPillars();renderNav();const w=$('liveWarn');if(w)w.replaceChildren(warnSummary());const c=$('compBox');if(c)c.replaceChildren(completenessCard())}
+function changed(){recompute();scheduleSave();renderNav();const w=$('liveWarn');if(w)w.replaceChildren(warnSummary());const c=$('compBox');if(c)c.replaceChildren(completenessCard())}
 function warnSummary(){const hi=S.W.filter(w=>w.sev==='critical'||w.sev==='high');
   return hi.length?el('div',{class:'note warn'},t('اعداد {0} هشدار مهم دارند. ',fa(hi.length)),el('a',{href:'#',onclick:e=>{e.preventDefault();go('numbers')}},t('دیدن هشدارها'))):el('div',{class:'note ok',text:t('اعداد هشدار مهمی ندارند.')})}
 function viewStart(){const box=el('div',{class:'card'});
@@ -898,8 +911,8 @@ function viewColumn(cid){const col=COLS.find(c=>c.id===cid);const o=S.out[cid]||
       S.busy?el('button',{class:'btn warn',onclick:()=>CTL&&CTL.abort()},t('توقف')):null,
       el('span',{class:'small muted',text:t('{0} از {1} بخش متنی نوشته شده · حدود {2} درخواست',fa(st.done),fa(st.ai),fa(Math.ceil(st.ai/4)+1))})),
     progCard(),rv?reviewCard(rv):null,
-    el('div',{style:'margin-top:16px'},col.sections.map(s=>{const o2=o[s.no];const kind=s.k==='engine'?t('از اعداد'):s.k==='mix'?t('اعداد + Claude'):'Claude';
-      return el('section',{class:'sec'},el('header',null,el('span',{class:'no',text:fa(s.no)}),el('span',{class:'ttl',text:t(s.t)}),el('span',{class:'kind',text:kind})),
+    el('div',{style:'margin-top:16px'},col.sections.map(s=>{const o2=o[s.no];const kind=s.k==='engine'?t('از اعداد'):s.k==='mix'?t('اعداد + Claude'):'';
+      return el('section',{class:'sec'},el('header',null,el('span',{class:'no',text:fa(s.no)}),el('span',{class:'ttl',text:t(s.t)}),kind?el('span',{class:'kind',text:kind}):null),
         el('div',{class:'body'},s.engine?ER[s.engine]():null,s.k!=='engine'?(o2?[...renderBlocks(o2.blocks),o2.nums.length?el('div',{class:'flag nums',text:t('عدد بدون منبع در اعداد: ')+o2.nums.join(t('، '))}):null]:el('div',{class:'pending',text:t('هنوز نوشته نشده.')})):null))})))}
 
 /* ================= result ================= */
@@ -937,17 +950,16 @@ async function doExport(){if(!DL){toast(t('دانلود در این نما در 
 
 /* ================= render + boot ================= */
 const VIEWS={start:viewStart,profile:viewProfile,diag:viewDiag,numbers:viewNumbers,result:viewResult};
-function render(){renderPillars();renderNav();const v=S.view;$('main').replaceChildren(v.startsWith('col-')?viewColumn(+v.slice(4)):VIEWS[v]())}
+function render(){renderNav();const v=S.view;$('main').replaceChildren(v.startsWith('col-')?viewColumn(+v.slice(4)):VIEWS[v]())}
 document.documentElement.lang=LANG;document.documentElement.dir=LANGS[LANG].dir;document.title=t('پنج ستون')+' (5P)';
-$('logoTitle').textContent=t('پنج ستون');$('logoSub').textContent=t('5P · تحلیل هر کسب‌وکار در پنج ستون');
-$('newProj').textContent=t('پروژه‌ی جدید');$('exportBtn').textContent=t('دانلود گزارش');
-$('projSel').setAttribute('aria-label',t('پروژه‌ها'));$('pillars').setAttribute('aria-label',t('پنج ستون'));$('nav').setAttribute('aria-label',t('بخش‌ها'));
+$('logoTitle').textContent=t('پنج ستون');
+$('exportBtn').replaceChildren(ic('download'),el('span',{text:t('دانلود گزارش')}));$('exportBtn').setAttribute('aria-label',t('دانلود گزارش'));
+$('projSel').setAttribute('aria-label',t('پروژه‌ها'));$('nav').setAttribute('aria-label',t('بخش‌ها'));
 (()=>{const sel=$('langSel');Object.entries(LANGS).forEach(([k,v])=>sel.append(el('option',{value:k,selected:k===LANG?true:null,text:v.label})));
   sel.onchange=async()=>{if(S.busy){sel.value=LANG;toast(t('صبر کنید تا نوشتن تمام شود.'));return}
     try{localStorage.setItem('5p-lang',sel.value)}catch(e){}
     if(DB&&!S.fresh){clearTimeout(saveTimer);await queue(saveProj)}
     location.reload()}})();
-$('newProj').onclick=()=>go('start');
 $('projSel').onchange=e=>{if(!S.busy&&e.target.value)loadProject(e.target.value).then(()=>{if(S.view==='start')go('profile')})};
 $('exportBtn').onclick=doExport;
 S.pid=newId();S.profile=makeProfile();S.fresh=true;S.view='start';recompute();renderProjSel();render();setSave(t('بدون ذخیره'));
