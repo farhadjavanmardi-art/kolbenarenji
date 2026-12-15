@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import Anthropic from "npm:@anthropic-ai/sdk@0.131.0";
+import { jsonrepair } from "npm:jsonrepair@3.15.0";
 
 /* 5 Pollar (kolbenarenji.com/5p): writes all Claude texts with the site's own
    Anthropic key, for every visitor; nobody enters a key. The key is read from
@@ -91,7 +92,10 @@ function extractJson(text: string): unknown {
   const t = text.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
   const a = t.indexOf("{"), b = t.lastIndexOf("}");
   if (a < 0 || b <= a) return null;
-  try { return JSON.parse(t.slice(a, b + 1)); } catch { return null; }
+  const raw = t.slice(a, b + 1);
+  try { return JSON.parse(raw); } catch { /* fall through to repair */ }
+  // Claude sometimes leaves a stray quote, comma or line break in long Persian text; repair instead of failing the whole run.
+  try { return JSON.parse(jsonrepair(raw)); } catch { return null; }
 }
 
 Deno.serve(async (req: Request) => {
@@ -138,6 +142,7 @@ Deno.serve(async (req: Request) => {
     if (msg.stop_reason === "max_tokens") return json(502, { code: "invalid_json", message: "پاسخ ناقص ماند. دوباره امتحان کنید." });
     const text = msg.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("");
     const data = extractJson(text);
+    if (data === null) console.error("fivep-generate: unreadable answer", msg.stop_reason, text.length, text.slice(0, 200));
     if (data === null) return json(502, { code: "invalid_json", message: "پاسخ Claude قابل خواندن نبود." });
     return json(200, { data });
   } catch (e) {
