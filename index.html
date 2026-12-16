@@ -580,10 +580,7 @@ input,select,textarea,button{font-size:16px!important;touch-action:manipulation}
 
         <!-- بند تعهد تعداد مهمان -->
         <div style="background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin-top:14px">
-          <p style="font-size:.85rem;line-height:1.9;color:var(--muted)">
-            🛡️ کلبه نارنجی همیشه تحت نظارت نگهبان مجموعه است، پس لطفاً تعداد واقعی مهمانان را همینجا اعلام کنید تا رزروتان دقیق و بی‌دردسر باشد.
-            اگر تعداد مهمانان از مقدار اعلام‌شده بیشتر باشد، هزینه‌ی نفرات اضافه (هر نفر ۵۰۰٬۰۰۰ تومان در هر شب) از ودیعه کسر می‌شود.
-          </p>
+          <p style="font-size:.85rem;line-height:1.9;color:var(--muted)" data-i="guest_pledge">🛡️ کلبه نارنجی همیشه تحت نظارت نگهبان مجموعه است، پس لطفاً تعداد واقعی مهمانان را همینجا اعلام کنید تا رزروتان دقیق و بی‌دردسر باشد. اگر تعداد مهمانان از مقدار اعلام‌شده بیشتر باشد، هزینه‌ی نفرات اضافه (هر نفر ۵۰۰٬۰۰۰ تومان در هر شب) از ودیعه کسر می‌شود.</p>
         </div>
 
         <div class="summary" id="summary" hidden>
@@ -677,24 +674,24 @@ input,select,textarea,button{font-size:16px!important;touch-action:manipulation}
           <span class="c-val" data-i="wa_val">پیام در واتساپ</span>
         </span>
       </a>
-      <a class="contact-card phone" href="tel:+00491794286020">
+      <a class="contact-card phone" href="tel:+4917641685250">
         <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
         <span class="c-text">
           <span class="c-label" data-i="ph_support_lbl">پشتیبانی</span>
-          <span class="c-val">0049 1794 286020</span>
+          <span class="c-val">0176 4168 5250</span>
         </span>
       </a>
       <a class="contact-card ig" href="https://instagram.com/kolbenarenji_shiraz" target="_blank" rel="noopener">
         <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
         <span class="c-text">
-          <span class="c-label">اینستاگرام</span>
+          <span class="c-label" data-i="ig_lbl">اینستاگرام</span>
           <span class="c-val">kolbenarenji_shiraz</span>
         </span>
       </a>
       <a class="contact-card tg" href="https://t.me/kolbe_narenji" target="_blank" rel="noopener">
         <span class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.7 10.9c-1.13.45-1.12 1.08-.2 1.36l4.8 1.5 1.86 5.7c.22.6.38.83.78.83.38 0 .56-.17.78-.4l2.1-2.03 4.4 3.24c.8.45 1.38.22 1.58-.75l2.87-13.5c.28-1.2-.45-1.74-1.19-1.35zM8.6 13.3l9-5.68c.43-.26.82-.12.5.17l-7.4 6.68-.29 3.14-1.3-4.31z"/></svg></span>
         <span class="c-text">
-          <span class="c-label">تلگرام</span>
+          <span class="c-label" data-i="tg_lbl">تلگرام</span>
           <span class="c-val">kolbe_narenji</span>
         </span>
       </a>
@@ -828,11 +825,17 @@ const T = {
     wa_lbl:"واتساپ", wa_val:"پیام در واتساپ",
     pay_iban_lbl:"شماره کارت:", foot_iban_lbl:"شماره کارت:",
     disc_off:"تخفیف", disc_until:"تا", disc_from:"از", disc_soon:"به‌زودی",
-    disc_nights:"تخفیف روی همه‌ی شب‌ها", pct_sign:"٪"
+    disc_nights:"تخفیف روی همه‌ی شب‌ها", pct_sign:"٪",
+    ig_lbl:"اینستاگرام", tg_lbl:"تلگرام",
+    page_title:"کلبه نارنجی | kolbe narenji — Shiraz",
+    guest_pledge:"🛡️ کلبه نارنجی همیشه تحت نظارت نگهبان مجموعه است، پس لطفاً تعداد واقعی مهمانان را همینجا اعلام کنید تا رزروتان دقیق و بی‌دردسر باشد. اگر تعداد مهمانان از مقدار اعلام‌شده بیشتر باشد، هزینه‌ی نفرات اضافه (هر نفر ۵۰۰٬۰۰۰ تومان در هر شب) از ودیعه کسر می‌شود."
   },
   en:{ dir:"ltr",
     disc_off:"off", disc_until:"until", disc_from:"from", disc_soon:"Coming soon:",
     disc_nights:"off every night", pct_sign:"%",
+    ig_lbl:"Instagram", tg_lbl:"Telegram",
+    page_title:"Kolbe Narenji | private villa in Qalat, Shiraz",
+    guest_pledge:"🛡️ Kolbe Narenji is watched over by the site guard at all times, so please give the real number of guests here — it keeps your booking accurate and free of trouble. If more guests arrive than you declared, the extra-guest charge (500,000 toman per person per night) is deducted from the deposit.",
     brand:"Kolbe Narenji", brand_tagline:"a tasty little place 😄",
     nav_about:"About", nav_amen:"Amenities", nav_qalat:"Qalat", nav_price:"Rates", nav_book:"Book", nav_faq:"FAQ", nav_contact:"Contact",
     cta_reserve:"Book your stay",
@@ -969,6 +972,7 @@ function setLang(l){
   try{ localStorage.setItem("kn_lang", lang); }catch(e){}
   document.documentElement.lang = lang;
   document.documentElement.dir  = t.dir;
+  if(t.page_title) document.title = t.page_title;
   document.querySelectorAll("[data-i]").forEach(el=>{
     const k = el.getAttribute("data-i");
     if(t[k]!==undefined) el.innerHTML = t[k];
