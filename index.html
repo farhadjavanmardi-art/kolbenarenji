@@ -112,6 +112,13 @@ header{
 }
 .btn:hover{transform:translateY(-1px);box-shadow:0 14px 34px -12px var(--orange)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+/* Der Sprachknopf bleibt auch auf dem Telefon sichtbar - anders als
+   .nav .btn, der unter 900px ausgeblendet wird. Die meisten Gaeste
+   kommen vom Handy, und genau dort muss man umschalten koennen. */
+.lang-btn{display:inline-block;background:transparent;color:var(--text);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.9rem;
+  line-height:1;cursor:pointer;white-space:nowrap}
+.lang-btn:hover{border-color:var(--orange);color:var(--orange)}
 .btn.ghost:hover{border-color:var(--orange);color:var(--orange)}
 .nav-links a, .nav .btn{display:none}
 @media(min-width:900px){ .nav-links a{display:inline}.nav .btn{display:inline-block} }
@@ -338,7 +345,7 @@ input,select,textarea,button{font-size:16px!important;touch-action:manipulation}
       <a href="#contact" data-i="nav_contact">ارتباط با ما</a>
     </nav>
     <div class="nav-right">
-      
+      <button type="button" id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
       <a href="#book" class="btn" data-i="cta_reserve">رزرو اقامت</a>
     </div>
   </div>
@@ -813,9 +820,139 @@ const T = {
     err_dates:"تاریخ خروج باید بعد از تاریخ ورود باشد.",
     err_generic:"خطا در ثبت رزرو. لطفاً دوباره تلاش کنید.",
     err_receipt:"لطفاً عکس فیش واریزی را بارگذاری کنید.",
-    sending:"در حال ارسال…"
-  }};
-const lang = "fa";
+    sending:"در حال ارسال…",
+    nav_contact:"ارتباط با ما",
+    hero_title:"فقط ۳۰ دقیقه با شیراز فاصله دارید؛ <span class=\"accent\">اما انگار وارد دنیای دیگری شده‌اید</span>",
+    contact_eyebrow:"در دسترس شما", contact_title:"ارتباط با ما",
+    ph_admin_lbl:"مدیریت", ph_support_lbl:"پشتیبانی",
+    wa_lbl:"واتساپ", wa_val:"پیام در واتساپ",
+    pay_iban_lbl:"شماره کارت:", foot_iban_lbl:"شماره کارت:",
+    disc_off:"تخفیف", disc_until:"تا", disc_from:"از", disc_soon:"به‌زودی",
+    disc_nights:"تخفیف روی همه‌ی شب‌ها", pct_sign:"٪"
+  },
+  en:{ dir:"ltr",
+    disc_off:"off", disc_until:"until", disc_from:"from", disc_soon:"Coming soon:",
+    disc_nights:"off every night", pct_sign:"%",
+    brand:"Kolbe Narenji", brand_tagline:"a tasty little place 😄",
+    nav_about:"About", nav_amen:"Amenities", nav_qalat:"Qalat", nav_price:"Rates", nav_book:"Book", nav_faq:"FAQ", nav_contact:"Contact",
+    cta_reserve:"Book your stay",
+
+    hero_eyebrow:"Shiraz · private villa",
+    hero_title:"Just 30 minutes from Shiraz — <span class=\"accent\">and a world away</span>",
+    hero_lead:"Where silence, mountains and a sky full of stars take the place of traffic and crowds. Kolbe Narenji is a completely private villa in the heart of Qalat — no neighbours, just you and the landscape.",
+    hero_cta1:"Book your stay", hero_cta2:"See the amenities",
+
+    stat1_b:"Mountain view", stat1_s:"fifty steps up",
+    stat2_b:"Complete privacy", stat2_s:"no neighbours",
+    stat3_b:"Borj VIP restaurant", stat3_s:"right next door",
+
+    about_eyebrow:"About Kolbe Narenji",
+    about_title:"Quiet, a view, and the place to yourself",
+    about_text:"Wake to birdsong, spend the afternoon looking at the mountains and the evening under a sky full of stars. No neighbours, no noise, and only minutes from the open country around Qalat. Kolbe Narenji sits on about 1,000 square metres of garden, with a warm living room and a snug bedroom. It is built for four guests and hosts up to six. And in fruit season the garden fills with ripe fruit — we did not pick the name 'orange cabin' by accident 😄",
+
+    amen_eyebrow:"Why here", amen_title:"Amenities and advantages",
+    a1_t:"A view that settles you", a1_p:"Open mountains from the highest point around, with every cup of tea.",
+    a2_t:"Only you and the quiet", a2_p:"No neighbours, and the grounds are guarded around the clock. Nothing to worry about.",
+    a3_t:"Evenings by the fire", a3_p:"Spend the afternoon under the fruit trees and end the night with kebab and a fire in the garden.",
+    a4_t:"No more driving out to eat", a4_p:"The best food around, Borj VIP, is a few steps from the door.",
+
+    val1_t:"No neighbours", val2_t:"A thousand metres of garden", val3_t:"Your own mountain view",
+    val4_t:"Restaurant next door", val5_t:"Barbecue area", val7_t:"Guarded grounds", val8_t:"Fully equipped kitchen",
+
+    m2_t:"A short walk to the waterfall", m2_p:"Head out early and a few minutes on foot brings you within earshot of the falls.",
+    m3_t:"Never drive for dinner", m3_p:"The cafés and restaurants of Qalat are just a few steps away.",
+    m4_t:"End the night by the fire", m4_p:"Finish the evening with a fire, kebab and the cool air of Qalat.",
+    m5_t:"Room for everyone", m5_p:"Built for four, and comfortable for up to six if your group is bigger.",
+    m6_t:"Space to breathe", m6_p:"An open living room and kitchen, plus a snug bedroom for a proper rest.",
+
+    who_eyebrow:"Who it suits", who_title:"This place is yours if…",
+    w1_t:"Couples", w1_p:"you want real time alone together, away from the noise of the city.",
+    w2_t:"Families", w2_p:"you want a calm, safe family trip with nothing to arrange.",
+    w3_t:"Bloggers and creators", w3_p:"you are looking for a cinematic backdrop for your work.",
+    w4_t:"Birthdays", w4_p:"you want to celebrate somewhere different and entirely private.",
+    w5_t:"Anniversaries", w5_p:"you are after a romantic setting to mark a particular day.",
+    w6_t:"Working remotely", w6_p:"you want a few days away from the city, working in peace.",
+
+    q_eyebrow:"Location · Qalat", q_title:"Qalat, the mountain jewel of Shiraz",
+    q_intro:"Kolbe Narenji lies in the heart of the historic village of Qalat, an old settlement on the slopes of Mount Derak, about 30 kilometres north-west of Shiraz and close to 2,000 metres above sea level. Cool air even at the height of summer, cobbled lanes, stepped houses and fruit gardens have made Qalat one of the most popular places to visit around Shiraz.",
+    q1_t:"The Qalat waterfalls", q1_p:"Three natural falls on the slopes of Mount Sorkh, cool water even in summer, and short walks to reach them.",
+    q2_t:"Church of the Glory of Christ", q2_p:"A historic church among the gardens, dating from between the two world wars.",
+    q3_t:"The old quarter", q3_p:"Stone lanes, stepped houses and an old bathhouse where Saadi is said to have rested.",
+    q4_t:"Nature and walking", q4_p:"The Shab-Shotori and Cheshmeh-Anjiri streams, wild flowers and mountain thyme — good country for hiking and wandering.",
+    q5_t:"Cool climate", q5_p:"Its altitude and mild climate have made Qalat a welcome escape from the heat of Shiraz.",
+    q6_t:"Fruit gardens", q6_p:"Gardens full of apple, pomegranate, walnut and fig trees across the hillsides.",
+
+    gal_eyebrow:"Gallery", gal_title:"A look at Kolbe Narenji",
+    gal_text:"The interior, the garden and the view at Kolbe Narenji. Tap any photo to see it larger.",
+    gal_ph:"Wide view — place photo here", gal_ph2:"Living room", gal_ph3:"Garden", gal_ph4:"Bedroom", gal_ph5:"View",
+
+    price_eyebrow:"Rates", price_title:"What a stay costs",
+    p1_l:"Weeknights · Friday to Wednesday", p2_l:"Weekend · Thursday night",
+    p3_l:"Deposit", p3_n:"", p4_l:"Each extra guest", p4_n:"above four guests, per night",
+    unit_per_night:"toman / night", unit_toman:"toman",
+
+    pol_eyebrow:"Cancellation", pol_title:"Cancellation policy",
+    r1_w:"7 days or more before", r1_p:"The deposit is refunded in full.",
+    r2_w:"Less than 7 days before", r2_p:"The deposit is not refunded.",
+
+    test_eyebrow:"Guest reviews", test_title:"They loved it here",
+    test1_n:"Reza, Shiraz", test1_p:"“Genuinely a great spot — I would recommend it. The restaurant next door was good too.”",
+    test2_n:"Neda, Tehran", test2_p:"“We had an extraordinarily peaceful night.”",
+    test3_n:"Ali, Shiraz", test3_p:"“Even nicer than the photos.”",
+    test4_n:"Sara, Isfahan", test4_p:"“We sat around the fire and had a barbecue. We had a wonderful time.”",
+    test5_n:"Amir, Tehran", test5_p:"“The mountain view was superb, and in the evenings we sat under the garden trees.”",
+
+    book_eyebrow:"Booking", book_title:"Request a booking",
+    book_text:"Enter your details, transfer the deposit and upload a photo of the receipt to confirm your booking.",
+    f_dates:"Check-in and check-out", f_in:"Check-in date", f_out:"Check-out date",
+    f_first:"First name", f_last:"Last name", f_phone:"WhatsApp number ", f_guests:"Number of guests",
+    f_telegram:"Telegram handle", f_plate:"Email", f_notes:"Notes", f_id:"Photo of ID", f_submit:"Confirm booking",
+    cal_in:"Check-in", cal_out:"Check-out", cal_nights:"nights",
+    cal_pick_in:"Tap your arrival day to start", cal_pick_out:"Now choose your departure day",
+    leg_free:"Green: free to book", leg_booked:"Red: already booked",
+    s_nights:"Nights", s_base:"Accommodation", s_extra:"Extra guests", s_deposit:"Deposit", s_total:"Total",
+    pay_note:"To confirm your booking, transfer the deposit of 1,500,000 toman to the card number below and upload a photo of the receipt. Your confirmation will be sent to you on WhatsApp or Telegram. 🙏",
+    pay_iban_lbl:"Card number:",
+    sending:"Sending…",
+    ok:"✅ Your booking is confirmed! The confirmation will be sent to your WhatsApp or Telegram. Thank you for choosing us 🌿 We wish you a wonderful stay 🧡",
+    err_dates:"The check-out date must be after the check-in date.",
+    err_generic:"Something went wrong while booking. Please try again.",
+    err_receipt:"Please upload a photo of the payment receipt.",
+
+    rc_eyebrow:"Deposit payment", rc_title:"Send your payment receipt",
+    rc_text:"Transfer the deposit to the card number below, then send a photo of the receipt here. Your booking is confirmed straight away.",
+    rc_iban_lbl:"Card number:", rc_name:"Full name", rc_phone:"Phone number", rc_file:"Photo of the receipt",
+    rc_upload:"📷 Take a photo of the receipt or choose one from your gallery",
+    rc_submit:"Send receipt", rc_sending:"Sending…",
+    rc_ok:"Your receipt was sent. Thank you!", rc_thanks:"We have your receipt. Thank you! We will check it shortly.",
+    rc_confirmed:"✅ Payment received and your booking is confirmed!",
+    rc_need:"Please enter your name, phone number and a photo of the receipt.",
+    rc_err:"The receipt could not be sent. Please try again.",
+
+    faq_eyebrow:"Help", faq_title:"Frequently asked questions",
+    q1:"How do I book?", a1:"Fill in the booking form and choose your dates. Then transfer the deposit and send a photo of the receipt under ‘Send your payment receipt’. Your booking is confirmed straight away.",
+    q2:"What are the check-in and check-out times?", a2:"Check-in is from 14:00 and check-out is by 12:00 noon.",
+    q3:"How much is the deposit?", a3:"The deposit is 1,500,000 toman. It secures your booking and is refunded according to the cancellation policy.",
+    q4:"What is the cancellation policy?", a4:"Cancel 7 or more days before arrival and the deposit is refunded in full. Less than 7 days before, the deposit is not refunded.",
+    q5:"How many guests can stay?", a5:"The rate covers four guests, and up to six is possible for an extra charge of 500,000 toman per person per night.",
+    q7:"How do I arrange meals?", a7:"The Borj VIP restaurant is right next to the villa and you can order directly. There are other cafés and restaurants nearby as well. Kolbe Narenji has a kitchen equipped with everything you need to cook, and there is a barbecue for grilling 😉.",
+    q8:"Where is the villa?", a8:"Shiraz, the village of Qalat, at the entrance to the old quarter, beside the Shandiz Borj VIP restaurant, with a mountain view and the Qalat waterfalls nearby.",
+    q9:"How do I pay the deposit?", a9:"Transfer the deposit to the card number shown on this page, together with the account holder's name, then upload a photo of the receipt here.",
+    q10:"Are pets allowed?", a10:"Please check with us before booking so we can go through the conditions for bringing a pet.",
+    q12:"Is there a charge for children?", a12:"Please contact us before booking to ask about the terms for children.",
+    q13:"Is breakfast served?", a13:"Kolbe Narenji is self-catering. The kitchen is fully yours to use, and the restaurant beside the villa is there if you would rather order.",
+    q14:"Is the kitchen fully equipped?", a14:"Yes, the kitchen comes with dishes and everything you need to cook.",
+    q15:"Is there heating and cooling?", a15:"Yes, the cabin has both heating and cooling and is comfortable in every season.",
+
+    contact_eyebrow:"Here for you", contact_title:"Contact us",
+    ph_admin_lbl:"Management", ph_support_lbl:"Support",
+    wa_lbl:"WhatsApp", wa_val:"Message on WhatsApp",
+    foot_iban_lbl:"Card number:",
+    foot_loc:"Iran · Shiraz · Qalat, at the entrance to the old quarter, on the left beside the Shandiz Borj VIP restaurant"
+  }
+};
+let lang = (function(){ try{ const g = localStorage.getItem("kn_lang");
+  return (g === "en" || g === "fa") ? g : "fa"; }catch(e){ return "fa"; } })();
 
 function toFa(s){ return String(s).replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]); }
 function fmt(n){
@@ -825,19 +962,27 @@ function fmt(n){
 function money(n){ return fmt(n) + " " + T[lang].unit_toman; }
 
 function setLang(l){
-  const t = T["fa"];
-  document.documentElement.lang = "fa";
-  document.documentElement.dir = "rtl";
+  lang = (l === "en") ? "en" : "fa";
+  const t = T[lang];
+  // Die Wahl ueberlebt den naechsten Besuch. Faellt der Speicher aus,
+  // etwa im privaten Fenster, bleibt die Seite trotzdem bedienbar.
+  try{ localStorage.setItem("kn_lang", lang); }catch(e){}
+  document.documentElement.lang = lang;
+  document.documentElement.dir  = t.dir;
   document.querySelectorAll("[data-i]").forEach(el=>{
     const k = el.getAttribute("data-i");
     if(t[k]!==undefined) el.innerHTML = t[k];
   });
+  // Der Knopf zeigt immer die Sprache an, in die er wechselt.
+  const lb = document.getElementById("langBtn");
+  if(lb) lb.textContent = (lang === "fa") ? "EN" : "فارسی";
   renderPrices();
   renderDiscountBanner();
   initView();
   renderCal();
   recalc();
 }
+function toggleLang(){ setLang(lang === "fa" ? "en" : "fa"); }
 
 function renderPrices(){
   // Der heute geltende Rabatt gehoert auf die Preiskarten. Vorher stand dort
@@ -1181,18 +1326,26 @@ function renderDiscountBanner(){
   const von   = fmtDate(alsDatum(zeigen.start_date));
   const bis   = fmtDate(alsDatum(zeigen.end_date));
   const titel = zeigen.description || "تخفیف ویژه";
+  const L = T[lang];
 
   if(banner){
     banner.hidden=false;
-    banner.textContent = laeuftJetzt
-      ? `🏷️ ${titel}: ${pct}٪ — تا ${bis}`
-      : `🏷️ ${titel}: ${pct}٪ — از ${von} تا ${bis}`;
+    // Der Name des Rabatts steht auf Persisch in der Datenbank. Auf der
+    // englischen Seite waere er ein Fremdkoerper, deshalb tragen dort
+    // Prozentsatz und Datum die Aussage allein.
+    banner.textContent = lang==="fa"
+      ? (laeuftJetzt
+          ? `🏷️ ${titel}: ${pct}${L.pct_sign} — ${L.disc_until} ${bis}`
+          : `🏷️ ${titel}: ${pct}${L.pct_sign} — ${L.disc_from} ${von} ${L.disc_until} ${bis}`)
+      : (laeuftJetzt
+          ? `🏷️ ${pct}${L.pct_sign} ${L.disc_off} — ${L.disc_until} ${bis}`
+          : `🏷️ ${L.disc_soon} ${pct}${L.pct_sign} ${L.disc_off} — ${L.disc_from} ${von} ${L.disc_until} ${bis}`);
   }
   if(top){
     top.hidden=false;
     top.textContent = laeuftJetzt
-      ? `🏷️ ${pct}٪ تخفیف روی همه‌ی شب‌ها — تا ${bis}`
-      : `🏷️ به‌زودی ${pct}٪ تخفیف روی همه‌ی شب‌ها — از ${von}`;
+      ? `🏷️ ${pct}${L.pct_sign} ${L.disc_nights} — ${L.disc_until} ${bis}`
+      : `🏷️ ${L.disc_soon} ${pct}${L.pct_sign} ${L.disc_nights} — ${L.disc_from} ${von}`;
   }
 }
 
@@ -1294,7 +1447,7 @@ if(rcFileInput){
 }
 
 /* init */
-setLang("fa");
+setLang(lang);
 fetchBlocked();
 fetchPricing();
 fetchBankverbindung();
